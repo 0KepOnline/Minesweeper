@@ -1,0 +1,46 @@
+# basic 1.5.2 vanilla limits (tweak only if other plugins don't work as intended)
+limits:
+  max-nested-depth: 8
+  max-inflated-bytes: 131072 # 128 KB
+  max-byte-array-length: 65536 # 64 KB
+
+# whatever you put in here, please for the sake of Macaroni Monster keep it laughable
+# most DIY-crashers likely don't print kick reasons out, and those that do don't deserve mercy either
+# (thanks to Ellie for some of these "reasons" tho <3)
+kicks:
+  nbt:
+    header: 'NBT parse error:'
+    reasons:
+      - 'Child element cannot be parsed: One of the parents exceeds the size limit'
+      - 'Child element cannot be parsed: One of the parents is null'
+      - 'Child element cannot be parsed: Already marked as optional in parent'
+      - 'Child element cannot be parsed: Object created when protection was set to "false"'
+      - 'Failed to detach a child element (still referencing parent heap)'
+      - 'Inheritance error: Child shares no properties with either parent'
+      - 'Deprecated element is still consuming parent resources'
+      - 'Invalid held ItemStack ID: expected 2, got 367'
+      - 'Material ID out of range: expected [290...294], got 0'
+      - 'Tag "d" is too short to reach the parser'
+      - 'Tag "d" declared the length of 8 bytes, but only 4 were received'
+      - 'Invalid tag ID: 10T'
+      - 'Job must be a non-null value'
+  gzip:
+    header: 'Packet read error:'
+    reasons:
+      - 'Size cannot be less than 0'
+      - 'Broken pipe after 1 bytes'
+      - 'Client ended the stream unexpectedly'
+      - 'Packet arrived before the handshake was finished'
+      - 'Hard limit reached after 2 ticks'
+      - 'Failed to unzip: Contents smaller than declared'
+      - 'Failed to unzip: The length is too small'
+      - 'Packet dropped: Zero priority assigned'
+      - 'Origin tried to hang the stream before it was released'
+      - 'Keep-alive is only received from origin'
+      - 'Handshake failed: remote address resolved to 127.0.0.1'
+      - 'Expected packet header, got: 0x4c415250'
+  fallback-reason: 'NBT limit exceeded'
+  # how many times one reason should repeat for one ip
+  repeat-reason:
+    min: 2
+    max: 6

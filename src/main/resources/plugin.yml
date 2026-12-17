@@ -1,0 +1,5 @@
+name: Minesweeper
+version: 1.0.0
+author: ScenarioPlanet
+api-version: '1.5.2'
+main: net.scenariopla.minesweeper.Main
